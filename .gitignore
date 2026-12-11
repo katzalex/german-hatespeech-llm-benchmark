@@ -1,0 +1,34 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# macOS / IDE
+.DS_Store
+.vscode/
+.idea/
+
+# Secrets & credentials (NEVER commit!)
+.env
+*apikey*
+*secret*
+*token*
+
+# Private challenge datasets, model weights & runtime outputs
+data/*.csv
+data/*.json
+outputs/
+saved_models/
+*.pth
+*.pt
+*.safetensors
+*.bin

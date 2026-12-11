@@ -1,0 +1,7 @@
+challenge,eval_split,class_balance,model_name,paradigm,s_score,precision,recall,f1,f2,mcc,avg_latency_sec
+Challenge 1,Challenge 1 Eval,60/40,gbert-large (Winner C1),Fine-Tuned Encoder,0.6300,,,,,,
+Challenge 2,Challenge 2 Test (n=2000),50/50,gemma3:4b (12-shot),Local LLM (Ollama),0.7451,0.6591,0.8198,0.7307,0.7817,0.4169,3.939
+Challenge 2,Challenge 2 Test (n=2000),50/50,gemma3:4b (14-shot),Local LLM (Ollama),0.7569,0.7168,0.7864,0.7500,0.7714,0.4848,3.983
+Challenge 2,Challenge 2 Test (n=2000),50/50,qwen2.5vl:7b (few-shot),Local LLM (Ollama),0.7789,,,,,,
+Challenge 3,Validation (n=1800),82/18,qwen2.5vl:7b (mixed_few_shot),Local LLM (Ollama),0.7025,,,,,,
+Challenge 3,Validation (n=1800),82/18,gemma3:12b (mixed_few_shot),Local LLM (Ollama),0.7076,,0.8882,,,,

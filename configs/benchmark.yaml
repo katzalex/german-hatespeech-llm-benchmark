@@ -1,0 +1,39 @@
+# Unified benchmark configuration for HSDetector (German Hate Speech Classification)
+seed: 42
+
+challenges:
+  challenge_1:
+    description: "General German social media hate speech (60/40 non-hate/hate ratio)"
+    target_pos_ratio: 0.40
+    primary_approach: "Fine-tuned gbert-large"
+  challenge_2:
+    description: "Balanced cross-domain evaluation (50/50 ratio, n=2,000)"
+    target_pos_ratio: 0.50
+    primary_approach: "11-model BERT/GELECTRA/XLM-R majority ensemble + local Ollama LLMs"
+  challenge_3:
+    description: "Imbalanced gaming/community moderation domain (82/18 ratio, n=1,800)"
+    target_pos_ratio: 0.18
+    primary_approach: "Hybrid 3x gbert-large + Gemma 3 12B / Qwen2.5-VL 7B few-shot ensemble"
+
+encoder_defaults:
+  model_name: "deepset/gbert-large"
+  max_length: 512
+  batch_size: 4
+  gradient_accumulation_steps: 8
+  learning_rate: 1.0e-5
+  weight_decay: 0.01
+  epochs: 3
+  early_stopping_patience: 2
+  metric_for_best_model: "eval_s_score"
+
+calibration:
+  default_threshold: 0.50
+  max_abstain_fraction: 0.15
+
+llm_defaults:
+  ollama_base_url: "http://localhost:11434"
+  ollama_model: "gemma3:12b"
+  hf_quantized_model: "mistralai/Mistral-7B-Instruct-v0.3"
+  augmentation_model: "gpt-4o"
+  augmentation_temperature: 1.0
+  augmentation_top_p: 1.0

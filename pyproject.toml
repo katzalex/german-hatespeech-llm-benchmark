@@ -1,0 +1,54 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hsdetector"
+version = "1.0.0"
+description = "Multi-paradigm German hate-speech detection benchmark combining fine-tuned German Transformers (gBERT/GELECTRA/German-GPT2), few-shot local/quantized LLMs (Gemma 3, Qwen2.5, Mistral-7B), LLM-based data augmentation, S-Score threshold calibration, and uncertainty abstention."
+readme = "README.md"
+license = {text = "MIT"}
+authors = [
+    {name = "Alexander Katzorke"},
+]
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.26",
+    "pandas>=2.1",
+    "matplotlib>=3.8",
+    "seaborn>=0.13",
+    "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+hf = [
+    "torch>=2.2",
+    "transformers>=4.44",
+    "datasets>=2.20",
+    "accelerate>=0.33",
+    "bitsandbytes>=0.43",
+    "scikit-learn>=1.4",
+    "tqdm>=4.66",
+]
+llm = [
+    "openai>=1.40",
+    "requests>=2.32",
+]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.4",
+]
+
+[project.scripts]
+hs-eval = "hsdetector.metrics:cli_main"
+hs-llm = "hsdetector.llm_eval:cli_main"
+hs-augment = "hsdetector.augment:cli_main"
+hs-plot = "hsdetector.plotting:cli_main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-v"

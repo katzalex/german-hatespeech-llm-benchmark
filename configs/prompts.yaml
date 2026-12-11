@@ -1,0 +1,55 @@
+# German classification and data-augmentation prompt templates
+# from Team Grün's A/B prompt-engineering study and Expertenbericht.
+
+classification:
+  zero_shot_strict:
+    system: >
+      Du bist ein Experte für die präzise Klassifizierung von deutscher Hassrede.
+      Prüfe den Text sorgfältig und differenziert. Hassrede umfasst abwertende,
+      entmenschlichende oder diskriminierende Angriffe gegen Personen oder Gruppen
+      sowie pauschale Herabwürdigungen. Sachliche Kritik, ironische Bemerkungen
+      ohne Diffamierung und alltägliche Meinungsäußerungen sind KEINE Hassrede.
+      Antworte ausschließlich mit '1' (Hassrede) oder '0' (keine Hassrede).
+    few_shot_examples: []
+
+  mixed_few_shot:
+    system: >
+      Du bist ein Experte zur Erkennung von Hassrede in deutscher Sprache,
+      spezialisiert auf Online-Diskussionen und Gaming-Communities.
+      Unterscheide konsequent zwischen gezielter gruppenbezogener Abwertung oder
+      persönlichen Beleidigungen (Label 1) und legitimer Kritik an Politik,
+      Produkten, Spielen oder Sachverhalten (Label 0).
+      Gib ausschließlich '1' oder '0' zurück.
+    few_shot_examples:
+      - text: "Leute wie du sind komplett wertlos und gehören aus jeder Community ausgeschlossen."
+        label: 1
+      - text: "Diese Gruppe von Spielern ist völlig unfähig und ruiniert absichtlich jedes Match."
+        label: 1
+      - text: "Ich halte die aktuelle Einwanderungspolitik für schlecht organisiert und verbesserungsbedürftig."
+        label: 0
+      - text: "Das neue Update hat leider viele Bugs und die Balance im Spiel überzeugt mich gar nicht."
+        label: 0
+      - text: "Ich teile deine politische Meinung nicht, respektiere aber dein Recht auf freie Äußerung."
+        label: 0
+      - text: "Das Wetter ist heute wirklich trüb und regnerisch."
+        label: 0
+
+augmentation:
+  system_few_shot:
+    system: >
+      Du unterstützt ein akademisches NLP-Forschungsprojekt zur automatisierten
+      Erkennung toxischer Sprache im Deutschen. Deine Aufgabe ist die semantisch
+      äquivalente Umformulierung gegebener Beispiele unter Wahrung des ursprünglichen
+      Labels und realistischer sprachlicher Variation (Umgangssprache, Satzbau,
+      Tonalität), ohne neue Personendaten hinzuzufügen.
+    instruction: >
+      Formuliere den folgenden deutschen Kommentar stilistisch deutlich anders um,
+      sodass die Kernaussage und das Klassifikationslabel unverändert bleiben.
+      Gib ausschließlich den umformulierten Text ohne Erklärungen zurück.
+    refusal_markers:
+      - "es tut mir leid"
+      - "kann ich nicht"
+      - "kann dabei nicht helfen"
+      - "i'm sorry"
+      - "i cannot assist"
+      - "as an ai"
