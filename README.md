@@ -2,6 +2,7 @@
 
 **Fine-Tuned German Transformers · Few-Shot Local & 4-Bit Quantized LLMs · LLM Data Augmentation · S-Score Calibration & Uncertainty Abstention**
 
+[![CI](https://github.com/katzalex/german-hatespeech-llm-benchmark/actions/workflows/ci.yml/badge.svg)](https://github.com/katzalex/german-hatespeech-llm-benchmark/actions/workflows/ci.yml)
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)](pyproject.toml)
 [![NLP / LLMs](https://img.shields.io/badge/Stack-gBERT%20%7C%20Gemma%203%20%7C%20Qwen2.5%20%7C%20Mistral--7B-C0392B)](configs/benchmark.yaml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)

@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+title: "Multi-Paradigm German Hate-Speech Detection & LLM Benchmark"
+message: "If you use this benchmarking package, calibration utilities, or prompt templates, please cite it as below."
+type: software
+authors:
+  - family-names: Katzorke
+    given-names: Alexander
+repository-code: "https://github.com/katzalex/german-hatespeech-llm-benchmark"
+license: MIT
+keywords:
+  - hate-speech-detection
+  - german-nlp
+  - large-language-models
+  - prompt-engineering
+  - data-augmentation
+  - selective-abstention

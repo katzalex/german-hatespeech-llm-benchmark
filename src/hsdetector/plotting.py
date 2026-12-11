@@ -20,16 +20,16 @@ from typing import List, Optional
 import matplotlib
 
 matplotlib.use("Agg")
-import matplotlib.pyplot as plt
-import numpy as np
-import pandas as pd
-import seaborn as sns
+import matplotlib.pyplot as plt  # noqa: E402
+import numpy as np  # noqa: E402
+import pandas as pd  # noqa: E402
+import seaborn as sns  # noqa: E402
 
-from .metrics import (
+from .metrics import (  # noqa: E402
     compute_selective_abstention_curve,
     find_optimal_s_score_threshold,
 )
-from .preprocessing import get_project_root
+from .preprocessing import get_project_root  # noqa: E402
 
 
 def _configure_style() -> None:

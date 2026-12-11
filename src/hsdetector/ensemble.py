@@ -6,7 +6,7 @@ tie-abstention and weighted probability aggregation (Team Grün Challenge 2 & 3)
 from __future__ import annotations
 
 from dataclasses import dataclass
-from typing import Dict, Optional, Sequence, Tuple
+from typing import Dict, Optional, Tuple
 
 import numpy as np
 
